@@ -1,0 +1,126 @@
+This is the roadmap for GenoRing releases.
+
+![Static Badge](https://img.shields.io/badge/alpha-b60205?label=Target)
+⮕
+![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+⮕
+![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+⮕
+![Static Badge](https://img.shields.io/badge/RC1-0e8a16?label=Target)
+⮕
+![Static Badge](https://img.shields.io/badge/v1.0-0075ca?label=Target)
+
+- GenoRing platform (PERL script)
+  - [x] Module install
+  - [x] Module uninstall
+  - [x] Support for module not providing services
+  - [x] Support for service alternatives
+  - [x] Support to replace containerized services into local/external ones
+  - [ ] Complete support for (GenoRing) module upgrade (ie. not managed app or data) ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+  - [x] Support to run shell in running services
+  - [x] Support to run shell in offline services
+  - [ ] Manage module dependencies with version (eg. having a separate MongoDB service required by Gigwa) ![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+  - [ ] Support for services only need to perform install or backend actions ![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+  - [ ] Support for multiple GenoRing instances (container/volume/network prefix)
+  - [ ] Support for multi-site (same GenoRing instance, multiple target sites with separate data/database)
+  - [ ] Data versioning system ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+  - [ ] Fix ARM compatibility ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+  - [ ] Support for non-exposed volumes (-no-exposed-volumes, Windows compatibility): how module hooks could access to not exposed volumes? Provide a wrapper script for file operations that could use a FS container when needed?
+  - [ ] Improve exposed volumes access permission/owner ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+  - [ ] Support for profiles "prod", "staging", "dev", "backend" and "offline" in "genoring" CMS/php image to select modules to enable
+  - [ ] Backup volume only writable during backup operations (or for "backend" profile?)
+  - [ ] Automated tests scaffold ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+  - Tests
+    - [ ] GenoRing without any services (ex.: all "localized") ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] Service "localization" ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] HTTPd alternative ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] A basic CMS replacement ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+- GenoRing core API ("genoring" script in "genoring" CMS/PHP container)
+  - [x] Implement a wrapper script to handle composer and drush commands
+  - [x] Design a GenoRing core API to allow CMS replacement
+  - [x] Manage drush commands in a separate PHP script
+  - [ ] Document how to create an alternative CMS
+- Modules
+  - GenoRing ![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+    - [ ] Change Docker image USER to non-root
+  - Gigwa ![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+    - [ ] Fix site integration issue (error on front page)
+    - [ ] Rework Gigwa integration: create a Drupal module for Gigwa to manage account bridge, data loading, site integration,...
+    - [ ] Consider MongoDB as a separate module and a dependency ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+  - JBrowse ![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+    - [ ] Generate a JBrowse file structure using JBrowse Docker container or create a packagist library?
+    - [ ] integrate Drupal module for JBrowse (tripal_jbrowse)
+  - Galaxy
+    - [ ] Create GenoRing module ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+  - DIAMOND/BLAST
+    - [ ] Create GenoRing module ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+  - BrAPI Mapper ![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+    - [x] Create GenoRing module
+    - [ ] Document (use, configure, ...)
+  - Heatmap gene expression (heatmap visualization analysis expression module) Tripal module
+    - [ ] Create GenoRing module ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] See what's up with the existing Tripal module
+  - Apollo
+    - [ ] Create GenoRing module
+  - Artemis
+    - [ ] Create GenoRing module
+  - EBI export
+    - [ ] Create GenoRing module
+- Web Interface (GenoRing Drupal distribution, module and theme)
+  - GenorRing base theme
+    - [ ] Change header banner to end in half circle and be full width ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] Change Olivero "Drupal" background with a "DNA" background ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] Option to set a header background image
+    - [ ] Investigate how to manage a single page site and provide that option
+    - [ ] Identify fontawesome-like free icons to use
+  - GenoRing module
+    - [ ] Drupal UI "tours" for GenoRing
+    - [ ] Dataset creation page ![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+    - [ ] Module data loading page ![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+    - [ ] Dashboard ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] Design and implement a "data model" aggregator for external entities ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] Design and implement a UI for data search
+  - GenoRing distribution
+    - [ ] Review list of modules to enable (including core modules) ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] Generate a new config to install ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+  - [ ] External entity FASTA storage client ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+  - [ ] External entity Newick storage client
+  - [ ] External entity SPARQL storage client
+  - [ ] External entity XML response decoder
+  - [ ] Design and implement a biological material ordering and tracking Drupal module
+  - [ ] Investigate tool execution (from Drupal UI): based on Symfony process component, see how to allow switching between a local execution, a galaxy execution or a container execution. ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+- Data types and models (design)
+  - [ ] Define data types and models we want to handle
+    - [ ] Pangenome?
+    - [ ] Breeding data types: a study data type?
+  - Genome data type ![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+    - [ ] Field list and Metadata (Genome name, version, author, data file or directory,...) ![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+  - Genebank data type
+    - [ ] Field list and Metadata (Genome name, version, author, data file or directory,...)
+  - [ ] Gene model ![Static Badge](https://img.shields.io/badge/GitHub-9400d3?label=Target)
+  - [ ] Species model
+  - [ ] Germplasm model
+  - [ ] Discuss what is needed to have data models "AI ready"
+- Documentation (global)
+  - [ ] TEMPLATE module: review documentation to avoid duplicates in multiple readmes ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+  - Document alternatives
+    - [ ] Apache 2 HTTPd proxy ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] How to create a CMS replacement
+  - Document "to local" for services
+    - [ ] Nginx proxy to local
+    - [ ] PostgreSQL to local
+    - [ ] Drupal CMS + PHP-FPM to local
+    - [ ] Gigwa to local
+  - Document backup system
+    - [ ] How backup are managed and structured ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] How to implement backup management in modules
+  - Document data management system
+    - [ ] Architecture (dataset --> xntt types) ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
+    - [ ] How to generate data releases
+    - [ ] How to load data into modules
+- GenoRing portal (genoring.net)
+  - [x] Setup GenoRing official portal site
+  - [x] GenoRing contact emails
+  - [ ] Add graphical elements and schemas
+  - [ ] Biological data portal comparison table
+  - [ ] Setup a service for GenoRing site registration ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
