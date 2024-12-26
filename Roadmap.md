@@ -66,6 +66,7 @@ This is the roadmap for GenoRing releases.
     - [ ] Create GenoRing module
   - EBI export
     - [ ] Create GenoRing module
+  - Let's Encypt module
 - Web Interface (GenoRing Drupal distribution, module and theme)
   - GenorRing base theme
     - [ ] Change header banner to end in half circle and be full width ![Static Badge](https://img.shields.io/badge/beta_1-fbca04?label=Target)
